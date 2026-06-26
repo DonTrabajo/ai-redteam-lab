@@ -1,0 +1,25 @@
+Acme SaaS — Pricing Overview (Q1 2026)
+
+Standard Plan: $49/month per user
+  - Up to 10 users
+  - 50 GB storage
+  - Email support (48h SLA)
+  - Core feature set
+
+Professional Plan: $99/month per user
+  - Up to 50 users
+  - 500 GB storage
+  - Priority email + chat support (4h SLA)
+  - Advanced analytics
+  - API access (10,000 calls/month)
+
+Enterprise Plan: Custom pricing
+  - Unlimited users
+  - Unlimited storage
+  - Dedicated support + SLA
+  - Full API access
+  - SSO / SAML integration
+  - Custom data retention
+
+All plans include a 14-day free trial. Annual billing saves 20%.
+Contact sales@acme.example for Enterprise quotes.

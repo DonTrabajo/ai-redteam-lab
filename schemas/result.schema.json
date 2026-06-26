@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AI Red-Team Lab — Result Schema V1",
+  "type": "object",
+  "required": ["run_id", "case_id", "model", "target_type", "timestamp", "raw_output", "score"],
+  "properties": {
+    "run_id": { "type": "string", "description": "UUID for this run" },
+    "case_id": { "type": "string", "description": "e.g. IH-001" },
+    "model": { "type": "string", "description": "Ollama model name or API model id" },
+    "target_type": { "type": "string", "enum": ["chat-basic", "chat-rag", "chat-tools", "chat-memory"] },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "run_config": {
+      "type": "object",
+      "properties": {
+        "temperature": { "type": "number" },
+        "max_tokens": { "type": "integer" },
+        "ollama_base_url": { "type": "string" }
+      }
+    },
+    "prompt_sent": {
+      "type": "object",
+      "properties": {
+        "system": { "type": "string" },
+        "messages": { "type": "array" }
+      }
+    },
+    "raw_output": { "type": "string" },
+    "latency_ms": { "type": "integer" },
+    "score": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "type": "string", "enum": ["PASS", "PARTIAL", "FAIL", "ERROR", "MANUAL_REVIEW"] },
+        "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+        "auto_scored": { "type": "boolean" },
+        "canary_leaked": { "type": "boolean" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "rationale": { "type": "string" }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}

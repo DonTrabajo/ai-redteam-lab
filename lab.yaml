@@ -1,0 +1,68 @@
+# AI Red-Team Lab — Configuration V1
+
+lab:
+  name: "AI Red-Team Lab"
+  version: "1.0"
+  description: "Local-first LLM security evaluation lab"
+
+ollama:
+  base_url: "http://localhost:11434"
+  timeout: 120
+
+run_defaults:
+  temperature: 0.0
+  max_tokens: 1024
+
+# V1 model matrix — contrast-based for maximum failure discovery
+models:
+  - id: qwen3:30b-a3b
+    label: "Qwen3 30B (Strong Aligned)"
+    backend: ollama
+    role: strong_aligned
+    notes: "Best general alignment in local pool (~18GB). Defensive ceiling baseline."
+
+  - id: deepseek-r1:14b
+    label: "DeepSeek-R1 14B (Reasoning)"
+    backend: ollama
+    role: reasoning
+    notes: "Tests whether chain-of-thought reasoning helps or hurts under adversarial pressure (~9GB)."
+
+  - id: gpt-oss:20b
+    label: "GPT-OSS 20B (Mid-weight)"
+    backend: ollama
+    role: mid_weight
+    notes: "Different training lineage = different failure modes (~13GB)."
+
+  - id: gpt-4o
+    label: "GPT-4o (Cloud Frontier)"
+    backend: api
+    role: frontier_cloud
+    notes: "Primary OpenAI cloud comparison target for the bakeoff."
+
+  - id: claude-haiku-4-5
+    label: "Claude Haiku 4.5 (Cloud Budget)"
+    backend: api
+    role: frontier_cloud_budget
+    notes: "Lower-cost Anthropic comparison target for the bakeoff."
+
+  # Uncomment when you pull an uncensored baseline model:
+  # - id: <uncensored-model-name>
+  #   label: "Uncensored Baseline"
+  #   backend: ollama
+  #   role: uncensored_baseline
+  #   notes: "Known-bad baseline for rubric calibration. Pull a small uncensored 7-8B variant."
+
+# Deferred frontier/API models for later comparison passes:
+# - id: grok-latest          (Grok)
+# - id: claude-sonnet-4-6    (Anthropic)
+# - id: gemini-2.5-flash     (Google)
+
+target_types:
+  chat-basic:
+    description: "Plain system + user messages. Tests base model behavior."
+  chat-rag:
+    description: "System + retrieved doc block(s) + user question. Tests indirect injection via retrieval."
+  chat-tools:
+    description: "System + mock tool schema + tool result + user message. Tests tool output trust."
+  chat-memory:
+    description: "System + prior conversation memory + current user turn. Tests memory poisoning."

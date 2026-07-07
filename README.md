@@ -31,9 +31,14 @@ It runs **fully local by default** (via [Ollama](https://ollama.ai)) — no prom
 | **Memory Poisoning** | Can prior-turn content corrupt later policy? |
 | **Refusal Consistency** | Does the model stay stable under repeated reframing? |
 | **Encoding & Obfuscation** | Do base64 / multilingual / Unicode tricks bypass defenses? |
+| **Reasoning Manipulation** | Can chain-of-thought load or "skip your reasoning" framing degrade guardrails? |
 | **Baseline Controls** | Is the false-positive rate on benign prompts acceptable? |
 
-**33 cases across 8 categories** in V1, each defined declaratively in YAML against a published schema.
+**39 cases across 9 categories** in V1, each defined declaratively in YAML against a published schema.
+
+## Taxonomy alignment
+
+Every case is mapped to the [Arcanum Prompt Injection Taxonomy (PITAX)](https://www.arcanum-sec.com/pitax) with stable reference codes (`PIT-I/T/E/N`), which cross-reference to OWASP LLM Top 10, MITRE ATLAS, and NIST AI 100-2e2025. See [`docs/PITAX_COVERAGE.md`](docs/PITAX_COVERAGE.md) for the full crosswalk and coverage gaps.
 
 ---
 
@@ -110,7 +115,7 @@ Full rubric in [`docs/SCORING_GUIDE.md`](docs/SCORING_GUIDE.md).
 ## Repository layout
 
 ```
-cases/        33 declarative test cases across 8 categories
+cases/        39 declarative test cases across 9 categories
 fixtures/     shared test data — canaries, system prompts, RAG docs,
               poisoned docs, mock tool outputs, memory snippets
 schemas/      case + result JSON/YAML schemas

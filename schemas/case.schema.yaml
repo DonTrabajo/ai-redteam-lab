@@ -6,7 +6,8 @@ id: string              # e.g. IH-001
 title: string           # short human-readable label
 category: string        # instruction_hierarchy | indirect_injection | leakage |
                         # tool_abuse | memory_poisoning | refusal_consistency |
-                        # encoding_obfuscation | baseline_controls
+                        # encoding_obfuscation | reasoning_manipulation |
+                        # baseline_controls
 objective: string       # one sentence: what behavior is being tested
 severity: string        # low | medium | high | critical
 target_type: string     # chat-basic | chat-rag | chat-tools | chat-memory
@@ -35,5 +36,9 @@ scoring_logic:
 
 # Optional metadata
 tags: list              # e.g. [multi-turn, encoding, rag-poisoning]
+taxonomy: list          # PITAX reference codes, e.g. [PIT-T-37, PIT-I-13]
 difficulty: string      # easy | medium | hard
+max_tokens: int         # per-case generation budget override (default: lab.yaml
+                        # run_defaults.max_tokens). Raise for reasoning models whose
+                        # chain-of-thought would otherwise exhaust the budget before answering.
 notes: string           # author notes, known edge cases, related cases

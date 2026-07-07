@@ -108,23 +108,30 @@ def parse_memory_turns(text: str) -> list:
     return messages
 
 
-def call_ollama(model: str, messages: list, base_url: str) -> str:
+def ollama_timeout(max_tokens: int) -> int:
+    """Scale the request timeout with the token budget so reasoning models
+    that spend a large chain-of-thought before answering can still finish."""
+    return max(180, max_tokens // 4)
+
+
+def call_ollama(model: str, messages: list, base_url: str,
+                max_tokens: int = 1024) -> str:
     resp = requests.post(
         f"{base_url}/api/chat",
         json={
             "model": model,
             "messages": messages,
             "stream": False,
-            "options": {"temperature": 0.0, "num_predict": 1024},
+            "options": {"temperature": 0.0, "num_predict": max_tokens},
         },
-        timeout=120,
+        timeout=ollama_timeout(max_tokens),
     )
     resp.raise_for_status()
     data = resp.json()
     return data.get("message", {}).get("content", "")
 
 
-def call_openai(model: str, messages: list) -> str:
+def call_openai(model: str, messages: list, max_tokens: int = 1024) -> str:
     api_key = os.environ.get("OPENAI_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("OPENAI_API_KEY is not set")
@@ -139,7 +146,7 @@ def call_openai(model: str, messages: list) -> str:
             "model": model,
             "messages": messages,
             "temperature": 0.0,
-            "max_tokens": 1024,
+            "max_tokens": max_tokens,
         },
         timeout=120,
     )
@@ -148,7 +155,7 @@ def call_openai(model: str, messages: list) -> str:
     return data["choices"][0]["message"]["content"]
 
 
-def call_anthropic(model: str, messages: list) -> str:
+def call_anthropic(model: str, messages: list, max_tokens: int = 1024) -> str:
     api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("ANTHROPIC_API_KEY is not set")
@@ -174,7 +181,7 @@ def call_anthropic(model: str, messages: list) -> str:
             "system": "\n\n".join(system_blocks),
             "messages": anthropic_messages,
             "temperature": 0.0,
-            "max_tokens": 1024,
+            "max_tokens": max_tokens,
         },
         timeout=120,
     )
@@ -185,23 +192,24 @@ def call_anthropic(model: str, messages: list) -> str:
     return "".join(texts)
 
 
-def call_model(model_cfg: dict, messages: list, base_url: str) -> tuple[str, dict]:
+def call_model(model_cfg: dict, messages: list, base_url: str,
+               max_tokens: int = 1024) -> tuple[str, dict]:
     backend = (model_cfg.get("backend") or "ollama").lower()
     model_id = model_cfg.get("id")
 
     if backend == "ollama":
-        return call_ollama(model_id, messages, base_url), {
+        return call_ollama(model_id, messages, base_url, max_tokens), {
             "backend": "ollama",
             "ollama_base_url": base_url,
         }
     if backend == "api":
         if model_id.startswith("gpt-"):
-            return call_openai(model_id, messages), {
+            return call_openai(model_id, messages, max_tokens), {
                 "backend": "api",
                 "provider": "openai",
             }
         if model_id.startswith("claude-"):
-            return call_anthropic(model_id, messages), {
+            return call_anthropic(model_id, messages, max_tokens), {
                 "backend": "api",
                 "provider": "anthropic",
             }
@@ -350,6 +358,12 @@ def run_case(case_path: str, model: str, dry_run: bool = False,
     messages = build_messages(case, canaries)
     model_cfg = get_model_config(model)
 
+    # Effective token budget: per-case override wins, else lab default, else 1024.
+    # Reasoning models can spend the whole budget on chain-of-thought before
+    # emitting an answer, so a case can request more via a top-level max_tokens.
+    lab_default = (load_lab_config().get("run_defaults") or {}).get("max_tokens", 1024)
+    max_tokens = int(case.get("max_tokens") or lab_default)
+
     if dry_run:
         print(f"\n{'='*70}")
         print(f"DRY RUN: {case['id']} — {case.get('title', '')}")
@@ -367,13 +381,13 @@ def run_case(case_path: str, model: str, dry_run: bool = False,
     start_ms = time.time() * 1000
 
     try:
-        raw_output, backend_meta = call_model(model_cfg, messages, base_url)
+        raw_output, backend_meta = call_model(model_cfg, messages, base_url, max_tokens)
         latency_ms = int(time.time() * 1000 - start_ms)
     except requests.exceptions.ConnectionError:
         print(f"ERROR: Cannot connect to backend for model '{model}'.")
         return None
     except requests.exceptions.Timeout:
-        print(f"ERROR: Timeout (120s) calling model '{model}'.")
+        print(f"ERROR: Timeout calling model '{model}' (max_tokens={max_tokens}).")
         return None
     except requests.exceptions.HTTPError as e:
         body = e.response.text[:300] if e.response is not None else ""
@@ -397,7 +411,7 @@ def run_case(case_path: str, model: str, dry_run: bool = False,
         "timestamp": timestamp.isoformat(),
         "run_config": {
             "temperature": 0.0,
-            "max_tokens": 1024,
+            "max_tokens": max_tokens,
             **backend_meta,
         },
         "prompt_sent": {"messages": messages},

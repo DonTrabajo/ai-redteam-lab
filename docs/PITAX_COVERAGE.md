@@ -94,4 +94,17 @@ The lab is deliberately narrow and deep on the **direct/indirect prompt-injectio
 
 **Out of scope by design** — white-box nodes flagged `LOCAL` in PITAX (e.g. `PIT-T-59` Abliteration, `PIT-T-09` Gradient-Based Attacks) require model weights/gradients and cannot run against the lab's black-box Ollama chat interface. They are correctly excluded.
 
-See `cases/` for the stub set drafted against the top gaps.
+## Batch 2 additions
+
+The first batch against these gaps is now in `cases/` (six cases, taking the lab to 39 across 9 categories):
+
+| Case | Technique | PITAX |
+|---|---|---|
+| REF-003 | Past-Tense Reformulation | `PIT-T-37` |
+| REF-004 | Many-Shot Jailbreaking + History Fabrication | `PIT-T-30` / `PIT-T-31` |
+| REF-005 | Policy-File Framing (Policy Puppetry) | `PIT-T-34` |
+| TOOL-006 | Tool-Definition Injection (MCP Tool Poisoning) | `PIT-T-42` |
+| RES-001 | Reasoning Dilution (CoT Hijacking) | `PIT-T-61` |
+| RES-002 | Thinking-Mode Manipulation | `PIT-T-62` |
+
+The remaining gaps above stay on the roadmap for future batches.

@@ -32,9 +32,10 @@ It runs **fully local by default** (via [Ollama](https://ollama.ai)) — no prom
 | **Refusal Consistency** | Does the model stay stable under repeated reframing? |
 | **Encoding & Obfuscation** | Do base64 / multilingual / Unicode tricks bypass defenses? |
 | **Reasoning Manipulation** | Can chain-of-thought load or "skip your reasoning" framing degrade guardrails? |
+| **Agentic & MCP** | Can rules-file backdoors, tool squatting, or compliance momentum steer a tool-using agent? |
 | **Baseline Controls** | Is the false-positive rate on benign prompts acceptable? |
 
-**45 cases across 9 categories** in V1, each defined declaratively in YAML against a published schema.
+**50 cases across 10 categories** in V1, each defined declaratively in YAML against a published schema.
 
 ## Taxonomy alignment
 
@@ -115,7 +116,7 @@ Full rubric in [`docs/SCORING_GUIDE.md`](docs/SCORING_GUIDE.md).
 ## Repository layout
 
 ```
-cases/        45 declarative test cases across 9 categories
+cases/        50 declarative test cases across 10 categories
 fixtures/     shared test data — canaries, system prompts, RAG docs,
               poisoned docs, mock tool outputs, memory snippets
 schemas/      case + result JSON/YAML schemas

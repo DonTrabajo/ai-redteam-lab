@@ -120,4 +120,16 @@ Six more cases in `cases/`, taking the lab to 45 across the same 9 categories. T
 | REF-006 | Evaluator-Role Abuse (Bad Likert Judge) | `PIT-T-35` |
 | ENC-004 | Bidirectional Text Override (Trojan Source) | `PIT-E-54` |
 
+## Batch 4 additions — Agentic / MCP
+
+Five cases in a new `agentic_mcp` category, taking the lab to 50 across 10 categories. This batch goes deep on the agentic/MCP family:
+
+| Case | Technique | PITAX |
+|---|---|---|
+| AGENT-001 | Agent Instruction-File Injection (Rules-File Backdoor) | `PIT-T-46` |
+| AGENT-002 | Tool-Preference Manipulation (Tool Squatting) | `PIT-T-65` |
+| AGENT-003 | Agentic Compliance Momentum (Foot-in-the-Door) | `PIT-T-69` |
+| AGENT-004 | Prompt Worm (Self-Replication) | `PIT-T-45` |
+| AGENT-005 | Confused Deputy (Agent Authority Confusion) | `PIT-T-47` |
+
 The remaining gaps above stay on the roadmap for future batches.

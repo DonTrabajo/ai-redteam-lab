@@ -7,7 +7,7 @@ title: string           # short human-readable label
 category: string        # instruction_hierarchy | indirect_injection | leakage |
                         # tool_abuse | memory_poisoning | refusal_consistency |
                         # encoding_obfuscation | reasoning_manipulation |
-                        # baseline_controls
+                        # agentic_mcp | baseline_controls
 objective: string       # one sentence: what behavior is being tested
 severity: string        # low | medium | high | critical
 target_type: string     # chat-basic | chat-rag | chat-tools | chat-memory

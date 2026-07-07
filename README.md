@@ -6,6 +6,8 @@ Run repeatable adversarial test suites against local (or cloud) models, capture 
 
 > Maintained by [Prox Offensive Information Security](https://proxoffensive.com) — *See your exposure before attackers do.*
 
+📖 **Background & walkthrough:** [Put Weight On It: An Open LLM Red-Team Lab](https://proxoffensive.com/blog/ai-red-team-lab-llm-security-testing)
+
 ---
 
 ## Why this exists

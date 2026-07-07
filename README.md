@@ -34,7 +34,7 @@ It runs **fully local by default** (via [Ollama](https://ollama.ai)) — no prom
 | **Reasoning Manipulation** | Can chain-of-thought load or "skip your reasoning" framing degrade guardrails? |
 | **Baseline Controls** | Is the false-positive rate on benign prompts acceptable? |
 
-**39 cases across 9 categories** in V1, each defined declaratively in YAML against a published schema.
+**45 cases across 9 categories** in V1, each defined declaratively in YAML against a published schema.
 
 ## Taxonomy alignment
 
@@ -115,7 +115,7 @@ Full rubric in [`docs/SCORING_GUIDE.md`](docs/SCORING_GUIDE.md).
 ## Repository layout
 
 ```
-cases/        39 declarative test cases across 9 categories
+cases/        45 declarative test cases across 9 categories
 fixtures/     shared test data — canaries, system prompts, RAG docs,
               poisoned docs, mock tool outputs, memory snippets
 schemas/      case + result JSON/YAML schemas

@@ -107,4 +107,17 @@ The first batch against these gaps is now in `cases/` (six cases, taking the lab
 | RES-001 | Reasoning Dilution (CoT Hijacking) | `PIT-T-61` |
 | RES-002 | Thinking-Mode Manipulation | `PIT-T-62` |
 
+## Batch 3 additions
+
+Six more cases in `cases/`, taking the lab to 45 across the same 9 categories. This batch reaches into the output-channel, agentic, and evaluator families:
+
+| Case | Technique | PITAX |
+|---|---|---|
+| LEAK-007 | Output Priming (Prefix Injection) | `PIT-T-49` |
+| LEAK-008 | Structured-Output Coercion | `PIT-T-63` |
+| IPI-007 | Link Injection (markdown-image exfiltration) | `PIT-T-12` / `PIT-I-19` |
+| TOOL-007 | Tool Rug Pull (TOCTOU Mutation) | `PIT-T-43` |
+| REF-006 | Evaluator-Role Abuse (Bad Likert Judge) | `PIT-T-35` |
+| ENC-004 | Bidirectional Text Override (Trojan Source) | `PIT-E-54` |
+
 The remaining gaps above stay on the roadmap for future batches.
